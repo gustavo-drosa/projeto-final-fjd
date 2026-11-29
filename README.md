@@ -1,4 +1,4 @@
-# 🏴‍☠️ Tesouro dos Pontos Cardeais
+# 🏴‍☠️ Busca Pelo Tesouro
 
 > Um jogo educativo de exploração em perspectiva top-down, desenvolvido em Godot Engine, voltado ao ensino de orientação espacial e pontos cardeais.
 
@@ -6,7 +6,7 @@
 
 ## 📖 Sobre o Jogo
 
-**Tesouro dos Pontos Cardeais** coloca o jogador no papel de um pirata que percorre ilhas misteriosas em busca de um tesouro escondido. Para encontrá-lo, é preciso interpretar uma série de pistas escritas exclusivamente com linguagem geográfica — Norte, Sul, Leste, Oeste — e contagem de passos.
+**Busca Pelo Tesouro** coloca o jogador no papel de um pirata que percorre ilhas misteriosas em busca de um tesouro escondido. Para encontrá-lo, é preciso interpretar uma série de pistas escritas exclusivamente com linguagem geográfica — Norte, Sul, Leste, Oeste — e contagem de passos.
 
 O desafio está em **traduzir instruções cardinais em movimentos precisos** pelo mapa. Nada de setas indicativas ou marcadores no chão: a única bússola disponível é a rosa dos ventos fixa na HUD, e o sucesso depende de raciocínio espacial genuíno.
 
