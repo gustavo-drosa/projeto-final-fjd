@@ -8,8 +8,19 @@ extends Node2D
 # Mantenha true para enxergar o tesouro nos testes; mude para false na entrega final
 @export var debug_show_treasure: bool = true
 
+@export_multiline var hints: Array[String] = [
+	"Se posicione ao sul da árvore à leste",
+	"Dê 8 passos ao sul",
+	"Se mova ao leste até chegar ao toco de árvore",
+	"Se posicione ao norte do toco",
+	"Dê 14 passos ao Leste e cave nas sombras"
+]
+
+
+
 func _ready() -> void:
 	var ts: int = player.tile_size
+	ui.set_hints(hints)
 	
 	var player_grid := Vector2i(floor(player.position.x / ts), floor(player.position.y / ts))
 	var treasure_grid := Vector2i(floor(treasure_point.position.x / ts), floor(treasure_point.position.y / ts))
@@ -28,7 +39,7 @@ func _ready() -> void:
 	GameManager.level_completed.connect(_on_treasure_found)
 	
 	# Ajuste este texto conforme o gabarito impresso no Output
-	ui.set_clue_text("3 passos para o Norte, 2 passos para o Leste.")
+	# ui.set_clue_text("3 passos para o Norte, 2 passos para o Leste.")
 
 func _on_treasure_found() -> void:
 	treasure_sprite.visible = true

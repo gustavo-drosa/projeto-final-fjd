@@ -1,38 +1,99 @@
 [gd_scene format=3 uid="uid://hbncvvni1b51"]
 
 [ext_resource type="Script" uid="uid://phn26m87hyhe" path="res://ui.gd" id="1_nt7q6"]
+[ext_resource type="Texture2D" uid="uid://brurxk3nwefqq" path="res://assets/ui/Icon_04.png" id="2_6uhpu"]
 [ext_resource type="Texture2D" uid="uid://ba1u173jmmn0c" path="res://assets/ui/compass.png" id="2_fvgn8"]
+[ext_resource type="Texture2D" uid="uid://ut50fqhboubn" path="res://assets/ui/Icon_03.png" id="3_spiay"]
 
 [node name="UI" type="CanvasLayer" unique_id=2015697773]
 script = ExtResource("1_nt7q6")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=805205250]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1165009666]
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer" unique_id=2143180197]
 layout_mode = 2
 
-[node name="LivesLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1584972472]
+[node name="LivesContainer" type="HBoxContainer" parent="MarginContainer/TopBar" unique_id=1165009666]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Life1" type="TextureRect" parent="MarginContainer/TopBar/LivesContainer" unique_id=664766884]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_6uhpu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Life2" type="TextureRect" parent="MarginContainer/TopBar/LivesContainer" unique_id=2042681427]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_6uhpu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Life3" type="TextureRect" parent="MarginContainer/TopBar/LivesContainer" unique_id=2143007418]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_6uhpu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="MarginContainer/TopBar" unique_id=47724370]
+custom_minimum_size = Vector2(48, 0)
 layout_mode = 2
 
-[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1172308288]
+[node name="ScoreContainer" type="HBoxContainer" parent="MarginContainer/TopBar" unique_id=327945843]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 8
 
-[node name="ClueLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1326018935]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/TopBar/ScoreContainer" unique_id=235932579]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+texture = ExtResource("3_spiay")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="CompassRose" type="TextureRect" parent="." unique_id=1214842663]
+[node name="ScoreLabel" type="Label" parent="MarginContainer/TopBar/ScoreContainer" unique_id=1882935452]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+vertical_alignment = 1
+
+[node name="Spacer2" type="Control" parent="MarginContainer/TopBar" unique_id=356176993]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CompassRose" type="TextureRect" parent="MarginContainer/TopBar" unique_id=1214842663]
 custom_minimum_size = Vector2(96, 96)
 custom_maximum_size = Vector2(256, 256)
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -201.0
-offset_top = 36.0
-offset_right = -73.0
-offset_bottom = 164.0
-grow_horizontal = 0
-size_flags_horizontal = 8
+layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 0
 texture = ExtResource("2_fvgn8")
+
+[node name="BottomBar" type="HBoxContainer" parent="MarginContainer" unique_id=6567764]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/BottomBar" unique_id=1308696680]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/BottomBar/PanelContainer" unique_id=1486696588]
+layout_mode = 2
+
+[node name="HintsLabel" type="Label" parent="MarginContainer/BottomBar/PanelContainer/MarginContainer" unique_id=635442273]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+autowrap_mode = 3

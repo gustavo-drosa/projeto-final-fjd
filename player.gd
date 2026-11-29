@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
+@onready var dig_effect: AnimatedSprite2D = $DigEffect
 @onready var ray_cast: RayCast2D = $RayCast2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 @export var tile_size: int = 16
 @export var move_speed: float = 0.2
@@ -15,8 +17,12 @@ func _ready() -> void:
 	initial_grid_position = grid_position
 	position = Vector2(grid_position * tile_size) + Vector2(tile_size, tile_size) * 0.5
 
-
-
+	animated_sprite.play("idle")
+	dig_effect.visible = false
+	dig_effect.animation_finished.connect(func(): dig_effect.visible = false)
+	
+	GameManager.level_completed.connect(_on_dig_success)
+	GameManager.lives_changed.connect(_on_lives_changed)
 
 func _process(_delta: float) -> void:
 	if GameManager.is_action_blocked:
@@ -48,6 +54,9 @@ func _process(_delta: float) -> void:
 		move_grid(direction)
 
 func move_grid(direction: Vector2i) -> void:
+	if direction.x != 0:
+		animated_sprite.flip_h = direction.x < 0
+
 	ray_cast.target_position = Vector2(direction * tile_size)
 	ray_cast.force_raycast_update()
 	print("Direção: ", direction, " | Colidiu?: ", ray_cast.is_colliding(), " | Com o quê?: ", ray_cast.get_collider())
@@ -59,27 +68,36 @@ func move_grid(direction: Vector2i) -> void:
 	var target_position = Vector2(grid_position * tile_size) + Vector2(tile_size, tile_size) * 0.5
 	
 	is_moving = true
+	animated_sprite.play("move")
+	
 	move_tween = create_tween()
 	move_tween.tween_property(self, "position", target_position, move_speed)
-	move_tween.finished.connect(func(): is_moving = false)
-
-# func move_grid(direction: Vector2i) -> void:
-# 	grid_position += direction
-# 	var target_position = Vector2(grid_position * tile_size) + Vector2(tile_size, tile_size) * 0.5
-	
-# 	is_moving = true
-# 	move_tween = create_tween()
-# 	move_tween.tween_property(self, "position", target_position, move_speed)
-# 	move_tween.finished.connect(func(): is_moving = false)
+	move_tween.finished.connect(func():
+		is_moving = false
+		animated_sprite.play("idle")
+	)
 
 func reset_position() -> void:
 	if move_tween and move_tween.is_valid():
 		move_tween.kill()
 	
 	is_moving = false
+	animated_sprite.play("idle")
 	grid_position = initial_grid_position
 	position = Vector2(initial_grid_position * tile_size) + Vector2(tile_size, tile_size) * 0.5
 
 func execute_dig() -> void:
 	print("Cavando em: ", grid_position, " | Tesouro está em: ", GameManager.treasure_grid_pos)
 	GameManager.check_dig(grid_position)
+
+func _on_dig_success() -> void:
+	_play_dig_effect("dust")
+
+func _on_lives_changed(new_lives: int) -> void:
+	# Evita disparar o efeito caso reset_stats() restaure as vidas máximas
+	if new_lives < GameManager.max_lives:
+		_play_dig_effect("explosion")
+
+func _play_dig_effect(anim_name: String) -> void:
+	dig_effect.visible = true
+	dig_effect.play(anim_name)
