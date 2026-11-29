@@ -4,11 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://c8abdbfkjwsnm" path="res://assets/Tiny Swords (Free Pack)/Terrain/Resources/Wood/Trees/Stump 1.png" id="2_f0sfr"]
 [ext_resource type="Texture2D" uid="uid://u3mv0auluj4u" path="res://assets/Tiny Swords (Free Pack)/Buildings/Black Buildings/House3.png" id="3_t5ytw"]
 [ext_resource type="Texture2D" uid="uid://ck52tplp6yj0" path="res://assets/Tiny Swords (Free Pack)/Buildings/Black Buildings/Tower.png" id="4_gke5o"]
+[ext_resource type="Texture2D" uid="uid://dhxjg7bwtmphq" path="res://assets/Tiny Swords (Free Pack)/Terrain/Resources/Wood/Trees/Tree3.png" id="5_eu17f"]
 [ext_resource type="Texture2D" uid="uid://c8kg6tqjp8yli" path="res://assets/Tiny Swords (Free Pack)/Terrain/Resources/Tools/Tool_02.png" id="5_iocmy"]
+[ext_resource type="Texture2D" uid="uid://n6m8kxn1n64a" path="res://assets/Tiny Swords (Free Pack)/Terrain/Resources/Wood/Trees/Tree4.png" id="6_cdj4l"]
 [ext_resource type="Texture2D" uid="uid://cqcbincbp74pm" path="res://assets/Tiny Swords (Free Pack)/Terrain/Decorations/Bushes/Bushe2.png" id="6_hnlhf"]
 [ext_resource type="Texture2D" uid="uid://0xawc0aecok" path="res://assets/Tiny Swords (Free Pack)/Terrain/Decorations/Bushes/Bushe3.png" id="7_eu17f"]
+[ext_resource type="Texture2D" uid="uid://bw835l2huwohh" path="res://assets/Tiny Swords (Free Pack)/Buildings/Yellow Buildings/Tower.png" id="7_t8jor"]
 [ext_resource type="Texture2D" uid="uid://qxbvdlimlikv" path="res://assets/Tiny Swords (Free Pack)/Terrain/Decorations/Rocks/Rock1.png" id="8_cdj4l"]
+[ext_resource type="Texture2D" uid="uid://bxv0opilubjbf" path="res://assets/Tiny Swords (Free Pack)/Buildings/Yellow Buildings/Barracks.png" id="8_svio8"]
+[ext_resource type="Texture2D" uid="uid://cksnn68go1hhv" path="res://assets/Tiny Swords (Free Pack)/Terrain/Resources/Gold/Gold Stones/Gold Stone 1.png" id="9_cn6vt"]
 [ext_resource type="Texture2D" uid="uid://b5opk33bw1ta2" path="res://assets/Tiny Swords (Free Pack)/Terrain/Decorations/Rocks/Rock2.png" id="9_t8jor"]
+[ext_resource type="Texture2D" uid="uid://dkratmwypey25" path="res://assets/Tiny Swords (Free Pack)/Terrain/Resources/Gold/Gold Stones/Gold Stone 2.png" id="10_3gr4k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mbb35"]
 texture = ExtResource("1_1uc7e")
@@ -33,6 +39,42 @@ texture = ExtResource("4_gke5o")
 0:2/size_in_atlas = Vector2i(8, 13)
 0:2/0 = 0
 0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-47, -62, 47, -56, 35, 83, -44, 78)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wm44g"]
+texture = ExtResource("5_eu17f")
+3:1/size_in_atlas = Vector2i(6, 10)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-27.272728, -26.446278, 25.619835, -28.09917, 11.570244, 67.768585, -9.917358, 66.94214)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rar62"]
+texture = ExtResource("6_cdj4l")
+3:2/size_in_atlas = Vector2i(6, 9)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20.661156, -21.487602, 21.487602, -21.487602, 12.39669, 57.024796, -6.6115723, 56.19835)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6h45d"]
+texture = ExtResource("7_t8jor")
+0:2/size_in_atlas = Vector2i(8, 13)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-52.707603, -29.282013, 49.779404, -27.81791, 43.923004, 89.310104, -43.923004, 84.9178)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y7lfx"]
+texture = ExtResource("8_svio8")
+0:3/size_in_atlas = Vector2i(12, 13)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-77.597305, -55.63581, 76.13321, -51.243507, 81.98961, 87.84599, -77.597305, 86.3819)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j3v7e"]
+texture = ExtResource("9_cn6vt")
+3:3/size_in_atlas = Vector2i(2, 2)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.789339, -9.558922, 11.152077, -11.470707, 10.8334465, 7.6471367, -12.107969, 8.921661)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1v1fn"]
+texture = ExtResource("10_3gr4k")
+3:3/size_in_atlas = Vector2i(2, 2)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.789339, -11.789337, 11.152077, -11.470707, 12.426598, 9.240292, -12.107969, 8.921661)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hjqri"]
 texture = ExtResource("5_iocmy")
@@ -83,3 +125,9 @@ sources/8 = SubResource("TileSetAtlasSource_q0ron")
 sources/9 = SubResource("TileSetAtlasSource_tdlki")
 sources/10 = SubResource("TileSetAtlasSource_hnsmf")
 sources/11 = SubResource("TileSetAtlasSource_nossa")
+sources/12 = SubResource("TileSetAtlasSource_wm44g")
+sources/13 = SubResource("TileSetAtlasSource_rar62")
+sources/14 = SubResource("TileSetAtlasSource_6h45d")
+sources/16 = SubResource("TileSetAtlasSource_y7lfx")
+sources/17 = SubResource("TileSetAtlasSource_j3v7e")
+sources/18 = SubResource("TileSetAtlasSource_1v1fn")

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://csr6sntynfpo7"]
+
+[ext_resource type="Texture2D" uid="uid://subokysloic" path="res://assets/backgrounds/bg-gameover.jpeg" id="1_5bdnp"]
+[ext_resource type="Script" uid="uid://cioax5he424ye" path="res://scenes/defeat.gd" id="1_ycbao"]
+
+[node name="Control" type="Control" unique_id=310732819]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ycbao")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1389844735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5bdnp")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1877497830]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = -85.5
+offset_right = 110.0
+offset_bottom = 85.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer" unique_id=707635576]
+layout_mode = 2
+text = "Pontuação: 0
+"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="VBoxContainer" unique_id=1214381536]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+text = "TENTAR NOVAMENTE"
+
+[node name="MenuButton" type="Button" parent="VBoxContainer" unique_id=639274507]
+custom_minimum_size = Vector2(220, 45)
+layout_mode = 2
+text = "MENU PRINCIPAL"

@@ -57,5 +57,5 @@ func _on_level_completed() -> void:
 
 func _on_game_over() -> void:
 	await get_tree().create_timer(1.0).timeout
-	reset_stats()
-	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+	get_tree().change_scene_to_file("res://scenes/defeat.tscn")
+	# reset_stats()

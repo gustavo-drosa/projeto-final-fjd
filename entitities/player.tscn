@@ -199,3 +199,7 @@ shape = SubResource("RectangleShape2D_x5vpb")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1310619547]
 zoom = Vector2(2, 2)
+
+[node name="DigEffect" type="AnimatedSprite2D" parent="." unique_id=1018632438]
+visible = false
+scale = Vector2(0.25, 0.25)

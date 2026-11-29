@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cjwcxo3s2isgf"]
 
 [ext_resource type="Script" uid="uid://d3okiihk64n3w" path="res://scenes/victory.gd" id="1_7bnjr"]
+[ext_resource type="Texture2D" uid="uid://dp611c23mqi48" path="res://assets/backgrounds/bg-victory.jpeg" id="2_faxov"]
 
 [node name="Victory" type="Control" unique_id=1528252664]
 layout_mode = 3
@@ -10,6 +11,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7bnjr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1729443567]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_faxov")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1409258441]
 layout_mode = 1
@@ -29,7 +41,14 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=117469366]
+custom_minimum_size = Vector2(245, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "JOGAR NOVAMENTE"
+
+[node name="MenuButton" type="Button" parent="VBoxContainer" unique_id=383140702]
+custom_minimum_size = Vector2(245, 45)
+layout_mode = 2
+text = "MENU PRINCIPAL
+"
