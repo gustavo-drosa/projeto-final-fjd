@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var ray_cast: RayCast2D = $RayCast2D
+
 @export var tile_size: int = 16
 @export var move_speed: float = 0.2
 
@@ -46,6 +48,13 @@ func _process(_delta: float) -> void:
 		move_grid(direction)
 
 func move_grid(direction: Vector2i) -> void:
+	ray_cast.target_position = Vector2(direction * tile_size)
+	ray_cast.force_raycast_update()
+	print("Direção: ", direction, " | Colidiu?: ", ray_cast.is_colliding(), " | Com o quê?: ", ray_cast.get_collider())
+	
+	if ray_cast.is_colliding():
+		return
+
 	grid_position += direction
 	var target_position = Vector2(grid_position * tile_size) + Vector2(tile_size, tile_size) * 0.5
 	
@@ -53,6 +62,15 @@ func move_grid(direction: Vector2i) -> void:
 	move_tween = create_tween()
 	move_tween.tween_property(self, "position", target_position, move_speed)
 	move_tween.finished.connect(func(): is_moving = false)
+
+# func move_grid(direction: Vector2i) -> void:
+# 	grid_position += direction
+# 	var target_position = Vector2(grid_position * tile_size) + Vector2(tile_size, tile_size) * 0.5
+	
+# 	is_moving = true
+# 	move_tween = create_tween()
+# 	move_tween.tween_property(self, "position", target_position, move_speed)
+# 	move_tween.finished.connect(func(): is_moving = false)
 
 func reset_position() -> void:
 	if move_tween and move_tween.is_valid():
